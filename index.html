@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2d"><meta name="description" content="软件服务中心：软件入口、使用教程与订阅领取。"><title>软件服务中心｜客户使用中心</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#172033;--muted:#667085;--navy:#101a2d;--blue:#3767e8;--line:#e7ebf2;--card:#fff;--soft:#edf2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;overflow-x:hidden;overscroll-behavior-x:none;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+button,input{font-family:inherit}
+button,a.btn,summary{touch-action:manipulation}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+header{background:linear-gradient(135deg,#101a2d,#243c67);color:#fff;padding:calc(34px + env(safe-area-inset-top,0px)) 0 26px}
+.brand{font-size:13px;letter-spacing:2px;color:#b9c8e5}
+.hero h1{font-size:30px;line-height:1.2;margin:12px 0 10px}
+.hero p{margin:0;color:#d3def2;font-size:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{font-size:12px;border:1px solid #60749b;color:#e5edff;padding:5px 10px;border-radius:99px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .wrap{display:flex;gap:6px;padding-top:6px;padding-bottom:6px}
+nav a{font-size:13px;color:#475467;font-weight:600;padding:8px 10px;min-height:40px;display:inline-flex;align-items:center}
+main{padding:24px 0 56px}
+.notice{background:#fff8e8;border:1px solid #f4dfae;border-radius:14px;padding:13px 15px;color:#76551b;font-size:13px;margin-bottom:22px}
+section{margin:30px 0;scroll-margin-top:65px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid>*{min-width:0}
+.card,.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px rgba(16,24,40,.035)}
+.card h3{font-size:16px;margin:0 0 6px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.tag{display:inline-block;font-size:11px;background:var(--soft);color:#3457b8;padding:3px 8px;border-radius:99px;margin-bottom:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:650;background:var(--blue);color:#fff;border:0;cursor:pointer}
+.btn.ghost{background:#f1f4f9;color:#344054}
+.item{margin:12px 0}
+.item h3{font-size:15px;margin:0 0 8px}
+.item p,.item li{font-size:13px;color:#475467}
+.item ol,.item ul{padding-left:20px;margin:8px 0}
+.small{font-size:12px;color:var(--muted)}
+.gate{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:560px}
+.gate input{width:100%;padding:12px;border:1px solid #cfd6e4;border-radius:9px;font-size:16px;margin:8px 0;min-height:46px;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink)}
+.gate button{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:11px 13px;font-size:14px;font-weight:650;cursor:pointer;width:100%;min-height:46px}
+.copy{border:0;background:#eaf0ff;color:#3159c5;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:650;cursor:pointer;min-height:40px}
+.hidden{display:none!important}
+.url{background:#f5f7fb;border:1px solid #e8edf5;border-radius:9px;padding:10px;font-size:12px;overflow-wrap:anywhere;margin:8px 0;-webkit-user-select:all;user-select:all}
+.warn{background:#fff5f5;border:1px solid #f5c6c6;border-radius:10px;padding:10px 12px;font-size:12px;color:#9b2c2c;margin:10px 0}
+.tip{background:#f0f7ff;border:1px solid #c5d9f5;border-radius:10px;padding:10px 12px;font-size:12px;color:#2c5282;margin:10px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0}
+.faq summary{font-weight:650;font-size:14px;cursor:pointer;min-height:28px}
+.faq p{font-size:13px;color:var(--muted);margin:9px 0 0}
+footer{background:var(--navy);color:#c5d0e3;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:12px}
+footer strong{color:#fff}
+@media(max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:27px}
+  .section-head{display:block}
+  .section-head p{margin-top:4px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .card .btn,.item .btn{flex:1 1 auto}
+  .gate{padding:16px}
+}
+</style></head><body>
+<header><div class="wrap hero"><div class="brand">SOFTWARE SERVICE CENTER</div><h1>软件服务中心</h1><p>软件入口 · 使用教程 · 订阅领取 · 更新公告</p><div class="pills"><span class="pill">手机端友好</span><span class="pill">客户自助查阅</span><span class="pill">持续更新</span></div></div></header>
+<nav><div class="wrap"><a href="#products">产品中心</a><a href="#source">订阅领取</a><a href="#tutorials">使用教程</a><a href="#faq">常见问题</a><a href="#notice">公告须知</a></div></nav>
+<main class="wrap"><div class="notice"><strong>使用提示：</strong>请从软件官方或可信发布渠道下载客户端。订阅链接属于专属资料，请勿公开转发；软件及上游服务可能调整，请以实际版本为准。</div>
+<section id="products"><div class="section-head"><h2>产品中心</h2><p>软件介绍与下载入口</p></div><div class="grid">
+<div class="card"><span class="tag">猫源播放器</span><h3>MiraPlay</h3><p>iPhone、iPad、Apple TV 客户端。</p><div class="actions"><a class="btn" href="https://apps.apple.com/sg/app/miraplay/id6749287494" target="_blank" rel="noopener">App Store 下载</a></div></div>
+<div class="card"><span class="tag">多平台播放器</span><h3>Ree</h3><p>支持多平台，可直接下载 IPA 或查看最新发布版本。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/1BdzC7rKII6uvOT3pXk_azw?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://github.com/Ryderwe/ReelFlow-Flutter-Releases" target="_blank" rel="noopener">GitHub 下载</a></div>
+<div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
+<div class="card"><span class="tag">多平台播放器</span><h3>UZN</h3><p>支持多平台播放与源配置。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/18Mm5Goj7Sp58oJoq_D9jyg?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://t.me/uzvideoplay" target="_blank" rel="noopener">官方发布频道</a></div>
+<div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
+<div class="card"><span class="tag">多平台播放器</span><h3>Marco Movie</h3><p>多平台媒体播放器，按官网说明选择对应设备版本。</p><div class="actions"><a class="btn" href="https://marco.pilipala9919.com/movie/" target="_blank" rel="noopener">官网与下载</a></div></div>
+<div class="card"><span class="tag">影视播放器</span><h3>映匣</h3><p>支持 IPA 与 TestFlight 安装。</p><div class="actions"><a class="btn" href="https://yingxia.getmegaportal.com/zh-hant/" target="_blank" rel="noopener">官网下载</a></div>
+<div class="tip">有签名工具可直接下载 IPA；没有签名工具请下载 TF 版。每天晚上 20:00 抢名额，每天限 100 个。</div></div>
+<div class="card"><span class="tag">多端播放器</span><h3>别催了</h3><p>支持 Android、iOS、Windows 等平台，官网可选择对应设备下载。</p><div class="actions"><a class="btn" href="https://tv.diaobaole.top/" target="_blank" rel="noopener">官网与下载</a></div></div>
+</div><p class="small">下载链接优先使用可核实的官方入口。</p></section>
+<section id="source"><div class="section-head"><h2>订阅领取</h2><p>输入客户领取密码后显示订阅地址</p></div><div class="gate" id="gate"><strong>订阅内容已设密码保护</strong><p class="small">扫码付款后即可获取领取密码，密码有效期 30 分钟。</p><div id="payBox"><a id="payLink" class="btn" href="https://qr.alipay.com/fkx18919ddv4uu9ixequled" target="_blank" rel="noopener" style="display:flex;width:100%;padding:11px;font-size:14px;margin-bottom:12px">去支付宝付款</a><button type="button" id="verifyPayBtn">我已付款，输入领取密码</button><p id="waitMsg" class="small" style="display:none;text-align:center;color:#555"></p></div><div id="passBox" class="hidden"><p class="small" style="margin:0 0 8px">领取密码：<strong>200268</strong></p><p class="small" style="margin:0 0 10px;color:#c0392b">温馨提示：密码仅个人使用，如传播导致封禁 IP 不予处理！！！</p><form id="passForm" autocomplete="off" novalidate><input id="pass" type="password" inputmode="numeric" placeholder="请输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">验证并查看订阅</button></form><p id="error" class="small" style="color:#c0392b"></p></div></div>
+<div class="item hidden" id="sourceBox">
+  <h3>获取订阅</h3>
+  <p>请跳转QQ群 <strong id="qqGroup">1141562960</strong>，备注写进群，附上订单号获取。</p>
+  <button type="button" class="copy" onclick="copyText('qqGroup')">复制群号</button>
+</div>
+</section>
+<section id="tutorials"><div class="section-head"><h2>使用教程</h2><p>按客户端实际版本操作</p></div>
+<div class="item"><h3>MiraPlay / Ree / UZN 导入猫源</h3><ol><li>打开客户端，进入首页或源管理页面。</li><li>点击添加，选择软件支持的猫源订阅类型。</li><li>先在本页「订阅领取」输入密码，复制对应订阅地址。</li><li>粘贴订阅地址并提交，等待加载完成。</li><li>进入分类，选择内容测试播放。</li><li>若添加失败，请切换流量或更换网络后重试。</li></ol></div>
+<div class="item"><h3>DenPlay / 映匣</h3><ol><li>安装对应设备版本并打开客户端。</li><li>找到源管理、订阅管理或配置入口。</li><li>粘贴「DenPlay / 映匣 专用」订阅地址。</li><li>保存并刷新；若无法导入，先核对客户端版本与格式兼容性。</li></ol></div>
+<div class="item"><h3>别催了 / Marco Movie</h3><ol><li>从官网选择对应设备版本并安装。</li><li>打开软件，按软件内的源管理指引添加订阅。</li><li>使用通用视频源订阅地址即可。</li></ol></div>
+</section>
+<section id="faq" class="faq"><div class="section-head"><h2>常见问题</h2><p>基础排查方法</p></div>
+<details><summary>密码正确但没有显示订阅？</summary><p>刷新页面后重新输入；确认没有复制多余空格。如仍失败，请联系售后。</p></details>
+<details><summary>订阅添加失败怎么办？</summary><p>检查地址是否完整、网络是否能访问订阅域名。添加失败时请切换流量或更换网络后重试。并确认客户端支持当前订阅格式。</p></details>
+<details><summary>提示设备超限 / IP 被封？</summary><p>通用视频源仅限两台设备使用，超过限制会封禁 IP。请减少设备绑定数量，或联系售后处理。</p></details>
+<details><summary>导入成功但没有内容？</summary><p>尝试刷新源并重启客户端；不同客户端解析格式可能不同，也可能是上游源暂时调整。</p></details>
+<details><summary>播放失败或卡顿？</summary><p>换一个条目测试，切换网络后重试；若仅单个条目失败，可能是上游资源问题。</p></details>
+<details><summary>弹幕源失效了？</summary><p>弹幕源每月更换一次域名，失效后请联系群主获取最新地址。</p></details>
+</section>
+<section id="notice"><div class="section-head"><h2>公告与须知</h2><p>客户使用前请阅读</p></div><div class="item"><ul><li>请勿公开传播个人专属订阅地址。</li><li>请从本页列出的官方入口或可信渠道下载软件。</li><li>第三方软件、订阅源可能因版本、上游维护及网络环境变化而调整。</li><li>通用视频源仅限两台设备，超过限制将封禁 IP。</li><li>售后联系：付款后显示售后群号（在「订阅领取」区域查看）。</li></ul><p><strong>更新记录：</strong>增加 Ree、映匣、UZN 百度网盘下载入口；更新订阅地址与设备限制说明；修复安卓端付款后直接显示密码的问题，优化安卓输入与显示适配。</p></div></section></main>
+<footer><div class="wrap"><strong>软件服务中心</strong><br>客户自助资料与教程汇总页<br><span style="opacity:.7">本页面为独立客户说明页，不代表第三方软件官方页面。</span></div></footer>
+<script>
+const ACCESS_CODE='200268';
+const TTL=30*60*1000;      // 密码有效期 30 分钟
+const WAIT_MS=30*1000;     // 点击付款后需等待的时间
+const PAY_KEY='payStartAt';
+let unlockAt=0, payCheckTimer=null, payStartMem=0;
+const $=id=>document.getElementById(id);
+
+// 读取付款开始时间：localStorage 不可用时退回内存变量（部分安卓内置浏览器会禁用存储）
+function readPayStart(){
+  let t=payStartMem;
+  try{t=+localStorage.getItem(PAY_KEY)||t;}catch(e){}
+  if(!t||Date.now()-t>=TTL){clearPayStart();return 0;}
+  return t;
+}
+// 每次点击付款都重新计时，覆盖旧记录，避免沿用之前的时间
+function writePayStart(){
+  payStartMem=Date.now();
+  try{localStorage.setItem(PAY_KEY,String(payStartMem));}catch(e){}
+}
+function clearPayStart(){
+  payStartMem=0;
+  try{localStorage.removeItem(PAY_KEY);}catch(e){}
+}
+
+function showPassword(){
+  clearTimeout(payCheckTimer);
+  clearPayStart();               // 显示一次后清除，下次需重新点击付款
+  $('waitMsg').style.display='none';
+  $('payBox').classList.add('hidden');
+  $('passBox').classList.remove('hidden');
+}
+
+function waitThenShow(){
+  const m=$('waitMsg');
+  clearTimeout(payCheckTimer);
+  const start=readPayStart();
+  if(!start){
+    m.style.display='block';
+    m.textContent='请先点击「去支付宝付款」并完成付款，再点击已付款。';
+    return;
+  }
+  const left=WAIT_MS-(Date.now()-start);
+  if(left<=0){showPassword();return;}
+  m.style.display='block';
+  m.textContent='已记录付款，请等待 '+Math.ceil(left/1000)+' 秒，系统会自动显示密码框。';
+  payCheckTimer=setTimeout(waitThenShow,1000);
+}
+
+function showSource(){$('sourceBox').classList.remove('hidden');$('gate').classList.add('hidden');}
+
+function lockSource(){
+  clearTimeout(payCheckTimer);
+  payCheckTimer=null;
+  $('waitMsg').style.display='none';
+  $('sourceBox').classList.add('hidden');
+  $('gate').classList.remove('hidden');
+  $('payBox').classList.remove('hidden');
+  $('passBox').classList.add('hidden');
+  $('pass').value='';
+  $('error').textContent='';
+}
+
+function clearUnlock(){unlockAt=0;}
+
+function unlockSource(){
+  const v=$('pass').value
+    .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+    .replace(/\s/g,'');
+  if(v===ACCESS_CODE){
+    unlockAt=Date.now();
+    $('error').textContent='';
+    showSource();
+  }else{
+    $('error').textContent='密码不正确，请重新输入。';
+  }
+}
+
+function tick(){
+  if(unlockAt && Date.now()-unlockAt>=TTL){clearUnlock();lockSource();}
+}
+setInterval(tick,15000);
+
+// 安卓切回页面时，后台计时器会被系统节流，这里立即刷新状态
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  tick();
+  if(payCheckTimer)waitThenShow();
+});
+// 从缓存恢复页面时同样刷新
+window.addEventListener('pageshow',()=>{tick();});
+
+// 事件绑定放在脚本里，替代内联 onclick，兼容性更好
+$('payLink').addEventListener('click',writePayStart);
+$('verifyPayBtn').addEventListener('click',waitThenShow);
+// 用 form 提交：安卓输入法的回车键会触发 submit，而不是 keydown 的 Enter
+$('passForm').addEventListener('submit',e=>{e.preventDefault();unlockSource();});
+
+function copyText(id){
+  const v=$(id).innerText.trim();
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(v).then(()=>alert('已复制')).catch(()=>fallback(v));
+  }else fallback(v);
+}
+function fallback(v){
+  const t=document.createElement('textarea');
+  t.value=v;
+  t.setAttribute('readonly','');
+  t.style.position='fixed';t.style.opacity='0';
+  document.body.appendChild(t);
+  t.select();
+  t.setSelectionRange(0,v.length);
+  try{document.execCommand('copy');alert('已复制')}catch(e){alert('复制失败，请长按地址手动复制')}
+  t.remove();
+}
+
+clearUnlock();
+lockSource();
+</script></body></html>
