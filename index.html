@@ -1,103 +1,336 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2d"><meta name="description" content="软件服务中心：软件入口、使用教程与订阅领取。"><title>软件服务中心｜客户使用中心</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1424"><meta name="description" content="软件服务中心：软件入口、使用教程、订阅领取与专属售后保障。"><title>软件服务中心｜专属售后保障</title>
 <style>
-:root{--bg:#f4f6fa;--ink:#172033;--muted:#667085;--navy:#101a2d;--blue:#3767e8;--line:#e7ebf2;--card:#fff;--soft:#edf2ff}
+:root{--bg:#f5f7fb;--ink:#121a2b;--muted:#64708a;--navy:#0b1424;--navy2:#16294d;--blue:#3b6cf0;--blue2:#2a55d6;--gold:#e7b75a;--line:#e6eaf2;--card:#fff;--soft:#eef3ff;--ok:#1f9d6b;--radius:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;overflow-x:hidden;overscroll-behavior-x:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.7;overflow-x:hidden;overscroll-behavior-x:none;-webkit-tap-highlight-color:transparent}
 a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
 button,input{font-family:inherit}
 button,a.btn,summary{touch-action:manipulation}
-.wrap{max-width:960px;margin:auto;padding:0 18px}
-header{background:linear-gradient(135deg,#101a2d,#243c67);color:#fff;padding:calc(34px + env(safe-area-inset-top,0px)) 0 26px}
-.brand{font-size:13px;letter-spacing:2px;color:#b9c8e5}
-.hero h1{font-size:30px;line-height:1.2;margin:12px 0 10px}
-.hero p{margin:0;color:#d3def2;font-size:14px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.pill{font-size:12px;border:1px solid #60749b;color:#e5edff;padding:5px 10px;border-radius:99px}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+header{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(90,140,255,.35),transparent 60%),radial-gradient(600px 320px at -10% 110%,rgba(231,183,90,.18),transparent 60%),linear-gradient(140deg,#0b1424 0%,#16294d 100%);color:#fff;padding:calc(44px + env(safe-area-inset-top,0px)) 0 96px}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:var(--bg);clip-path:ellipse(70% 100% at 50% 100%)}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:3px;color:#c4d3ee;text-transform:uppercase}
+.brand::before{content:"";width:18px;height:2px;background:var(--gold)}
+.hero h1{font-size:40px;line-height:1.2;margin:16px 0 12px;font-weight:750;letter-spacing:.5px}
+.hero .lead{margin:0;color:#d5e0f5;font-size:15px;max-width:620px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e9f0ff;padding:6px 12px;border-radius:99px;backdrop-filter:blur(4px)}
+.pill.gold{background:rgba(231,183,90,.14);border-color:rgba(231,183,90,.55);color:#f7dc9f}
+
+/* ---------- Trust strip (overlaps header) ---------- */
+.trust{position:relative;z-index:2;margin-top:-64px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px;box-shadow:0 18px 40px rgba(11,20,36,.10)}
+.trust-item{display:flex;gap:12px;align-items:flex-start;padding:14px 14px}
+.trust-item+.trust-item{border-left:1px solid var(--line)}
+.ico{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#eef3ff,#dfe8ff);color:var(--blue2)}
+.ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust-item b{display:block;font-size:14px;margin-bottom:2px}
+.trust-item span{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:28px}
 nav::-webkit-scrollbar{display:none}
-nav .wrap{display:flex;gap:6px;padding-top:6px;padding-bottom:6px}
-nav a{font-size:13px;color:#475467;font-weight:600;padding:8px 10px;min-height:40px;display:inline-flex;align-items:center}
-main{padding:24px 0 56px}
-.notice{background:#fff8e8;border:1px solid #f4dfae;border-radius:14px;padding:13px 15px;color:#76551b;font-size:13px;margin-bottom:22px}
-section{margin:30px 0;scroll-margin-top:65px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
-.section-head h2{font-size:21px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+nav .wrap{display:flex;gap:4px;padding-top:6px;padding-bottom:6px}
+nav a{font-size:13px;color:#475467;font-weight:600;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px}
+nav a:active,nav a:hover{background:var(--soft);color:var(--blue2)}
+
+main{padding:8px 0 64px}
+.notice{display:flex;gap:10px;background:#fffaf0;border:1px solid #f3e0b0;border-radius:14px;padding:14px 16px;color:#7a5a1e;font-size:13px;margin:26px 0 8px}
+.notice b{white-space:nowrap}
+
+section{margin:44px 0;scroll-margin-top:70px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue2);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.section-head h2{font-size:24px;margin:0;font-weight:750}
+.section-head p{font-size:13px;color:var(--muted);margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .grid>*{min-width:0}
-.card,.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px rgba(16,24,40,.035)}
-.card h3{font-size:16px;margin:0 0 6px}
-.card p{font-size:13px;color:var(--muted);margin:0 0 12px}
-.tag{display:inline-block;font-size:11px;background:var(--soft);color:#3457b8;padding:3px 8px;border-radius:99px;margin-bottom:9px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:650;background:var(--blue);color:#fff;border:0;cursor:pointer}
-.btn.ghost{background:#f1f4f9;color:#344054}
-.item{margin:12px 0}
-.item h3{font-size:15px;margin:0 0 8px}
-.item p,.item li{font-size:13px;color:#475467}
-.item ol,.item ul{padding-left:20px;margin:8px 0}
+.card,.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 6px 20px rgba(11,20,36,.04);transition:transform .2s,box-shadow .2s}
+.card:hover,.item:hover{box-shadow:0 12px 28px rgba(11,20,36,.08);transform:translateY(-2px)}
+.card{display:flex;flex-direction:column}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.avatar{flex:0 0 44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;font-weight:700;font-size:17px}
+.card h3{font-size:17px;margin:0}
+.tag{display:inline-block;font-size:11px;background:var(--soft);color:#3457b8;padding:2px 9px;border-radius:99px;margin-top:4px}
+.card>p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:11px;padding:9px 16px;font-size:13px;font-weight:650;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0;cursor:pointer;box-shadow:0 6px 14px rgba(59,108,240,.22)}
+.btn.ghost{background:#f2f5fa;color:#344054;box-shadow:none}
+.tip{background:#f3f8ff;border:1px solid #d3e3fb;border-radius:11px;padding:10px 12px;font-size:12px;color:#2c5282;margin:12px 0 0}
 .small{font-size:12px;color:var(--muted)}
-.gate{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:560px}
-.gate input{width:100%;padding:12px;border:1px solid #cfd6e4;border-radius:9px;font-size:16px;margin:8px 0;min-height:46px;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink)}
-.gate button{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:11px 13px;font-size:14px;font-weight:650;cursor:pointer;width:100%;min-height:46px}
-.copy{border:0;background:#eaf0ff;color:#3159c5;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:650;cursor:pointer;min-height:40px}
+.note-foot{font-size:12px;color:var(--muted);margin:14px 2px 0}
+
+/* ---------- Guarantee (售后保障) ---------- */
+.guarantee{position:relative;overflow:hidden;background:linear-gradient(150deg,#0b1424,#16294d);color:#fff;border-radius:22px;padding:34px 28px;box-shadow:0 24px 50px rgba(11,20,36,.22)}
+.guarantee::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(231,183,90,.28),transparent 70%)}
+.guarantee h2{font-size:26px;margin:4px 0 8px;font-weight:750;position:relative}
+.guarantee>.wrap-inner>p{color:#c9d6ef;font-size:14px;margin:0 0 24px;max-width:600px;position:relative}
+.guarantee .eyebrow{color:var(--gold);position:relative}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.steps .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b2435;font-weight:750;font-size:13px;margin-bottom:10px}
+.steps b{display:block;font-size:15px;margin-bottom:4px}
+.steps span{font-size:12px;color:#b9c8e5;line-height:1.6}
+.promises{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;position:relative;font-size:13px;color:#e4ecfb}
+.promises span::before{content:"✓ ";color:var(--gold);font-weight:700}
+.group-cta{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.08);border:1px dashed rgba(231,183,90,.6);border-radius:14px;padding:14px 16px;position:relative}
+.group-cta strong{font-size:15px}
+.group-cta .small{color:#b9c8e5}
+
+/* ---------- Gate (订阅领取) ---------- */
+.gate-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.gate,.item{background:#fff}
+.gate{border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(11,20,36,.04)}
+.gate h3{font-size:17px;margin:0 0 6px}
+.gate .lock{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--soft);color:var(--blue2);margin-bottom:12px}
+.gate .lock svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gate input{width:100%;padding:12px 14px;border:1px solid #d3dae6;border-radius:11px;font-size:16px;margin:10px 0;min-height:48px;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink);outline:none}
+.gate input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,108,240,.12)}
+.gate button,.gate .btn{border:0;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:650;cursor:pointer;width:100%;min-height:48px;box-shadow:0 6px 14px rgba(59,108,240,.22)}
+.gate #payLink{display:flex;width:100%;min-height:48px;margin-bottom:12px}
+.gate .verify{background:#f2f5fa!important;color:#344054!important;box-shadow:none!important}
+.pass-chip{display:inline-block;font-size:18px;letter-spacing:4px;font-weight:750;background:#f5f7fb;border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:4px 0 8px;color:var(--navy2)}
+.warnline{font-size:12px;color:#b42318;background:#fff5f4;border:1px solid #fbd5d0;border-radius:10px;padding:9px 11px;margin:8px 0 0}
+.errline{font-size:13px;color:#b42318;min-height:18px;margin:6px 0 0}
+.item.hidden{display:none}
+#sourceBox{border-left:4px solid var(--ok)}
+#sourceBox h3{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+#sourceBox h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,157,107,.15)}
+#sourceBox p{font-size:14px;color:#475467;margin:0 0 12px}
+.copy{border:0;background:var(--soft);color:#2f55c4;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:650;cursor:pointer;min-height:42px}
 .hidden{display:none!important}
-.url{background:#f5f7fb;border:1px solid #e8edf5;border-radius:9px;padding:10px;font-size:12px;overflow-wrap:anywhere;margin:8px 0;-webkit-user-select:all;user-select:all}
-.warn{background:#fff5f5;border:1px solid #f5c6c6;border-radius:10px;padding:10px 12px;font-size:12px;color:#9b2c2c;margin:10px 0}
-.tip{background:#f0f7ff;border:1px solid #c5d9f5;border-radius:10px;padding:10px 12px;font-size:12px;color:#2c5282;margin:10px 0}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0}
-.faq summary{font-weight:650;font-size:14px;cursor:pointer;min-height:28px}
-.faq p{font-size:13px;color:var(--muted);margin:9px 0 0}
-footer{background:var(--navy);color:#c5d0e3;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:12px}
-footer strong{color:#fff}
+.url{background:#f5f7fb;border:1px solid #e8edf5;border-radius:10px;padding:10px;font-size:12px;overflow-wrap:anywhere;margin:8px 0;-webkit-user-select:all;user-select:all}
+
+/* ---------- Tutorials ---------- */
+.tut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tut .item h3{font-size:15px;margin:0 0 10px;color:var(--navy2)}
+.tut ol{padding-left:0;list-style:none;margin:0;counter-reset:s}
+.tut li{counter-increment:s;position:relative;padding:6px 0 6px 34px;font-size:13px;color:#475467}
+.tut li::before{content:counter(s);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--blue2);font-size:12px;font-weight:700;display:grid;place-items:center}
+
+/* ---------- FAQ ---------- */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 8px 20px rgba(11,20,36,.06)}
+.faq summary{font-weight:650;font-size:14px;cursor:pointer;min-height:28px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--blue2);display:grid;place-items:center;font-size:16px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:13px;color:var(--muted);margin:10px 0 0}
+.faq-cta{margin-top:18px;background:var(--soft);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.faq-cta b{font-size:14px}
+.faq-cta span{font-size:12px;color:var(--muted);display:block}
+
+/* ---------- Notice ---------- */
+.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rules li{font-size:13px;color:#475467;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;position:relative}
+.rules li::before{content:"";position:absolute;left:14px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--ok);box-shadow:inset 0 0 0 4px #fff}
+.changelog{margin:16px 0 0;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.changelog strong{color:var(--ink)}
+
+footer{background:var(--navy);color:#c5d0e3;padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));font-size:12px}
+footer .f-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer strong{color:#fff;font-size:14px}
+footer .disc{opacity:.7;margin-top:10px;display:block}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-item:nth-child(3){border-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tut{grid-template-columns:1fr}
+  .gate-wrap{grid-template-columns:1fr}
+}
 @media(max-width:620px){
+  header{padding-bottom:86px}
+  .hero h1{font-size:30px}
+  .hero .lead{font-size:14px}
+  .trust{margin-top:-56px}
+  .trust-grid{grid-template-columns:1fr;padding:6px}
+  .trust-item+.trust-item,.trust-item:nth-child(n+3){border-left:0;border-top:1px solid var(--line)}
   .grid{grid-template-columns:1fr}
-  .hero h1{font-size:27px}
   .section-head{display:block}
   .section-head p{margin-top:4px}
-  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .section-head h2{font-size:22px}
+  .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
   .card .btn,.item .btn{flex:1 1 auto}
-  .gate{padding:16px}
+  .guarantee{padding:26px 20px}
+  .guarantee h2{font-size:22px}
+  .steps{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .gate{padding:18px}
 }
-</style></head><body>
-<header><div class="wrap hero"><div class="brand">SOFTWARE SERVICE CENTER</div><h1>软件服务中心</h1><p>软件入口 · 使用教程 · 订阅领取 · 更新公告</p><div class="pills"><span class="pill">手机端友好</span><span class="pill">客户自助查阅</span><span class="pill">持续更新</span></div></div></header>
-<nav><div class="wrap"><a href="#products">产品中心</a><a href="#source">订阅领取</a><a href="#tutorials">使用教程</a><a href="#faq">常见问题</a><a href="#notice">公告须知</a></div></nav>
-<main class="wrap"><div class="notice"><strong>使用提示：</strong>请从软件官方或可信发布渠道下载客户端。订阅链接属于专属资料，请勿公开转发；软件及上游服务可能调整，请以实际版本为准。</div>
-<section id="products"><div class="section-head"><h2>产品中心</h2><p>软件介绍与下载入口</p></div><div class="grid">
-<div class="card"><span class="tag">猫源播放器</span><h3>MiraPlay</h3><p>iPhone、iPad、Apple TV 客户端。</p><div class="actions"><a class="btn" href="https://apps.apple.com/sg/app/miraplay/id6749287494" target="_blank" rel="noopener">App Store 下载</a></div></div>
-<div class="card"><span class="tag">多平台播放器</span><h3>Ree</h3><p>支持多平台，可直接下载 IPA 或查看最新发布版本。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/1BdzC7rKII6uvOT3pXk_azw?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://github.com/Ryderwe/ReelFlow-Flutter-Releases" target="_blank" rel="noopener">GitHub 下载</a></div>
-<div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
-<div class="card"><span class="tag">多平台播放器</span><h3>UZN</h3><p>支持多平台播放与源配置。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/18Mm5Goj7Sp58oJoq_D9jyg?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://t.me/uzvideoplay" target="_blank" rel="noopener">官方发布频道</a></div>
-<div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
-<div class="card"><span class="tag">多平台播放器</span><h3>Marco Movie</h3><p>多平台媒体播放器，按官网说明选择对应设备版本。</p><div class="actions"><a class="btn" href="https://marco.pilipala9919.com/movie/" target="_blank" rel="noopener">官网与下载</a></div></div>
-<div class="card"><span class="tag">影视播放器</span><h3>映匣</h3><p>支持 IPA 与 TestFlight 安装。</p><div class="actions"><a class="btn" href="https://yingxia.getmegaportal.com/zh-hant/" target="_blank" rel="noopener">官网下载</a></div>
-<div class="tip">有签名工具可直接下载 IPA；没有签名工具请下载 TF 版。每天晚上 20:00 抢名额，每天限 100 个。</div></div>
-<div class="card"><span class="tag">多端播放器</span><h3>别催了</h3><p>支持 Android、iOS、Windows 等平台，官网可选择对应设备下载。</p><div class="actions"><a class="btn" href="https://tv.diaobaole.top/" target="_blank" rel="noopener">官网与下载</a></div></div>
-</div><p class="small">下载链接优先使用可核实的官方入口。</p></section>
-<section id="source"><div class="section-head"><h2>订阅领取</h2><p>输入客户领取密码后显示订阅地址</p></div><div class="gate" id="gate"><strong>订阅内容已设密码保护</strong><p class="small">扫码付款后即可获取领取密码，密码有效期 30 分钟。</p><div id="payBox"><a id="payLink" class="btn" href="https://qr.alipay.com/fkx18919ddv4uu9ixequled" target="_blank" rel="noopener" style="display:flex;width:100%;padding:11px;font-size:14px;margin-bottom:12px">去支付宝付款</a><button type="button" id="verifyPayBtn">我已付款，输入领取密码</button><p id="waitMsg" class="small" style="display:none;text-align:center;color:#555"></p></div><div id="passBox" class="hidden"><p class="small" style="margin:0 0 8px">领取密码：<strong>200268</strong></p><p class="small" style="margin:0 0 10px;color:#c0392b">温馨提示：密码仅个人使用，如传播导致封禁 IP 不予处理！！！</p><form id="passForm" autocomplete="off" novalidate><input id="pass" type="password" inputmode="numeric" placeholder="请输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">验证并查看订阅</button></form><p id="error" class="small" style="color:#c0392b"></p></div></div>
-<div class="item hidden" id="sourceBox">
-  <h3>获取订阅</h3>
-  <p>请跳转QQ群 <strong id="qqGroup">1141562960</strong>，备注写进群，附上订单号获取。</p>
-  <button type="button" class="copy" onclick="copyText('qqGroup')">复制群号</button>
-</div>
+</style><style>
+.buy-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:14px 16px;border-radius:14px;background:#fff3cd;border:2px solid #f59e0b;color:#7c2d12;text-decoration:none}
+.buy-top b{font-size:17px}
+.buy-top span.go,.buy-float{background:#dc2626;color:#fff;font-weight:700;border-radius:999px}
+.buy-top span.go{padding:8px 18px}
+.buy-float{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;padding:14px;text-align:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:999}
+.buy-float.off{display:none}
+body{padding-bottom:80px}
+</style>
+<style>
+/* 流体玻璃皮肤：全程不用 backdrop-filter，动画只用 transform/opacity */
+body{background:#e8eefc}
+.blob{position:fixed;z-index:-1;width:90vmax;height:90vmax;border-radius:50%;pointer-events:none;will-change:transform;animation:drift 18s ease-in-out infinite alternate}
+.b1{left:-45vmax;top:-25vmax;background:radial-gradient(closest-side,rgba(80,165,255,.75),transparent)}
+.b2{right:-50vmax;top:20vh;background:radial-gradient(closest-side,rgba(180,130,255,.65),transparent);animation-duration:23s;animation-delay:-8s}
+.b3{left:-30vmax;bottom:-45vmax;background:radial-gradient(closest-side,rgba(60,220,185,.65),transparent);animation-duration:27s;animation-delay:-14s}
+@keyframes drift{to{transform:translate3d(18vmax,12vmax,0) scale(1.18)}}
+header::after{display:none}
+header{border-radius:0 0 44% 44%/0 0 36px 36px}
+.pill,nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+.trust-grid,.card,.item,.gate,.faq details,.faq-cta,.rules li,.notice{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.5) 55%,rgba(255,255,255,.72));border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,inset 0 -10px 22px rgba(120,150,255,.1),0 8px 22px rgba(50,70,140,.12)}
+.card,.item,.gate,.trust-grid{border-radius:28px}
+.card:hover,.item:hover{transform:none}
+nav{margin:28px 10px 0;top:calc(8px + env(safe-area-inset-top,0px));border-radius:99px;background:rgba(255,255,255,.93);border:1px solid #fff;box-shadow:0 8px 24px rgba(50,70,140,.18)}
+nav .wrap{position:relative;padding-left:8px;padding-right:8px}
+nav a{position:relative;border-radius:99px}
+.drop{position:absolute;left:0;top:6px;height:40px;border-radius:99px;background:linear-gradient(160deg,#d8e6ff,#b9cdff);box-shadow:inset 0 2px 3px #fff,0 3px 10px rgba(59,108,240,.3);transition:transform .45s cubic-bezier(.34,1.56,.64,1),width .3s}
+.avatar{border-radius:50%;box-shadow:inset 0 3px 5px rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.2),0 6px 14px rgba(59,108,240,.3)}
+.btn,.gate button,.gate .btn,.copy,.buy-top span.go,.buy-float{border-radius:99px;box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 8px rgba(0,0,0,.14),0 6px 16px rgba(40,70,160,.25);transition:transform .25s cubic-bezier(.34,1.8,.64,1)}
+.btn:active,.gate button:active,.copy:active,.buy-float:active,.card:active{transform:scale(.95)}
+.card{transition:transform .25s cubic-bezier(.34,1.8,.64,1)}
+.btn,.card,.gate button,.buy-float,.buy-top{overflow:hidden;isolation:isolate}
+.btn,.card,.gate button,.buy-top{position:relative}
+.buy-float::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(420%)}}
+.ripple{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,0) 35%,rgba(120,170,255,.55) 60%,rgba(255,255,255,.8) 68%,transparent 72%);animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{transform:scale(14);opacity:0}}
+@media(prefers-reduced-motion:reduce){.blob,.buy-float::after,.ripple{animation:none;display:var(--x,block)}.ripple,.buy-float::after{display:none}.drop{transition:none}}
+</style>
+</head><body>
+
+<header><div class="wrap hero">
+  <div class="brand">Software Service Center</div>
+  <h1>软件服务中心</h1>
+  <p class="lead">软件入口、使用教程、订阅领取一站式完成。付款之后有专人售后，遇到问题随时找得到人。</p>
+  <div class="pills"><span class="pill gold">专属售后保障</span><span class="pill">手机端友好</span><span class="pill">客户自助查阅</span><span class="pill">持续更新</span></div>
+</div></header>
+
+<div class="trust"><div class="wrap"><div class="trust-grid">
+  <div class="trust-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div><b>付款后专属售后</b><span>订单信息进入售后群，有问题直接备注订单号。</span></div></div>
+  <div class="trust-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>问题优先处理</b><span>订阅不生效、设备超限等问题，售后群内优先协助排查。</span></div></div>
+  <div class="trust-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div><b>图文教程随查随用</b><span>覆盖各客户端导入与排错步骤，按实际版本操作。</span></div></div>
+  <div class="trust-item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></div><div><b>长期维护更新</b><span>上游变化后及时更新公告、订阅地址与设备说明。</span></div></div>
+</div></div></div>
+
+<nav><div class="wrap"><a href="#products">产品中心</a><a href="#guarantee">售后保障</a><a href="#source">订阅领取</a><a href="#tutorials">使用教程</a><a href="#faq">常见问题</a><a href="#notice">公告须知</a></div></nav>
+
+<main class="wrap">
+<a class="buy-top" href="#source"><div><b>下载软件后别忘了领取订阅</b><br>软件需添加订阅才能观看，付款后即可获取。</div><span class="go">立即购买 ›</span></a>
+<div class="notice"><b>使用提示</b><span>请从软件官方或可信发布渠道下载客户端。订阅链接属于专属资料，请勿公开转发；软件及上游服务可能调整，请以实际版本为准。</span></div>
+
+<section id="products">
+  <div class="section-head"><div><div class="eyebrow">Products</div><h2>产品中心</h2></div><p>软件介绍与下载入口</p></div>
+  <div class="grid">
+    <div class="card"><div class="card-top"><div class="avatar">D</div><div><h3>DenPlayer</h3><span class="tag">猫源播放器</span></div></div><p>iPhone、iPad、Apple TV 客户端。</p><div class="actions"><a class="btn" href="https://testflight.apple.com/join/w5VVd3h3" target="_blank" rel="noopener">TestFlight 安装</a></div></div>
+    <div class="card"><div class="card-top"><div class="avatar">R</div><div><h3>Ree</h3><span class="tag">多平台播放器</span></div></div><p>支持多平台，可直接下载 IPA 或查看最新发布版本。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/1BdzC7rKII6uvOT3pXk_azw?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://github.com/Ryderwe/ReelFlow-Flutter-Releases" target="_blank" rel="noopener">GitHub 下载</a></div><div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
+    <div class="card"><div class="card-top"><div class="avatar">U</div><div><h3>UZN</h3><span class="tag">多平台播放器</span></div></div><p>支持多平台播放与源配置。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/18Mm5Goj7Sp58oJoq_D9jyg?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a><a class="btn ghost" href="https://t.me/uzvideoplay" target="_blank" rel="noopener">官方发布频道</a></div><div class="tip">提取码：1234<br>安卓直接下载 APK；苹果需签名工具下载 IPA。</div></div>
+    <div class="card"><div class="card-top"><div class="avatar">Ma</div><div><h3>Marco Movie</h3><span class="tag">多平台播放器</span></div></div><p>多平台媒体播放器，按官网说明选择对应设备版本。</p><div class="actions"><a class="btn" href="https://marco.pilipala9919.com/movie/" target="_blank" rel="noopener">官网与下载</a></div></div>
+    <div class="card"><div class="card-top"><div class="avatar">映</div><div><h3>映匣</h3><span class="tag">影视播放器</span></div></div><p>支持 IPA 与 TestFlight 安装。</p><div class="actions"><a class="btn" href="https://yingxia.getmegaportal.com/zh-hant/" target="_blank" rel="noopener">官网下载</a></div><div class="tip">有签名工具可直接下载 IPA；没有签名工具请下载 TF 版。每天晚上 20:00 抢名额，每天限 100 个。</div></div>
+    <div class="card"><div class="card-top"><div class="avatar">别</div><div><h3>别催了</h3><span class="tag">多端播放器</span></div></div><p>支持 Android、iOS、Windows 等平台，官网可选择对应设备下载。</p><div class="actions"><a class="btn" href="https://tv.diaobaole.top/" target="_blank" rel="noopener">官网与下载</a></div></div>
+    <div class="card"><div class="card-top"><div class="avatar">神</div><div><h3>神秘壳</h3><span class="tag">多平台播放器</span></div></div><p>支持电脑、安卓、苹果、电视，同样支持猫源订阅。</p><div class="actions"><a class="btn" href="https://pan.baidu.com/s/1Fv_7TyweVew841cb0HV1dA?pwd=1234" target="_blank" rel="noopener">百度网盘下载</a></div><div class="tip">提取码：1234</div></div>
+  </div>
+  <p class="note-foot">下载链接优先使用可核实的官方入口。</p>
 </section>
-<section id="tutorials"><div class="section-head"><h2>使用教程</h2><p>按客户端实际版本操作</p></div>
-<div class="item"><h3>MiraPlay / Ree / UZN 导入猫源</h3><ol><li>打开客户端，进入首页或源管理页面。</li><li>点击添加，选择软件支持的猫源订阅类型。</li><li>先在本页「订阅领取」输入密码，复制对应订阅地址。</li><li>粘贴订阅地址并提交，等待加载完成。</li><li>进入分类，选择内容测试播放。</li><li>若添加失败，请切换流量或更换网络后重试。</li></ol></div>
-<div class="item"><h3>DenPlay / 映匣</h3><ol><li>安装对应设备版本并打开客户端。</li><li>找到源管理、订阅管理或配置入口。</li><li>粘贴「DenPlay / 映匣 专用」订阅地址。</li><li>保存并刷新；若无法导入，先核对客户端版本与格式兼容性。</li></ol></div>
-<div class="item"><h3>别催了 / Marco Movie</h3><ol><li>从官网选择对应设备版本并安装。</li><li>打开软件，按软件内的源管理指引添加订阅。</li><li>使用通用视频源订阅地址即可。</li></ol></div>
+
+<section id="guarantee">
+  <div class="guarantee">
+    <div class="wrap-inner">
+      <div class="eyebrow">After-sales Guarantee</div>
+      <h2>付款之后，售后全程有人负责</h2>
+      <p>从取得订阅到日常使用，每一步都有对应的售后入口。遇到问题不需要自己摸索，按下面的流程找到我们即可。</p>
+      <ol class="steps">
+        <li><span class="no">1</span><b>完成付款</b><span>通过「订阅领取」区域的支付入口付款。</span></li>
+        <li><span class="no">2</span><b>获取领取密码</b><span>付款后按提示等待，系统会显示领取密码。</span></li>
+        <li><span class="no">3</span><b>加入售后群</b><span>进入售后群并备注订单号，群号在下方领取区域显示。</span></li>
+        <li><span class="no">4</span><b>售后协助跟进</b><span>订阅、导入、播放等问题在群内跟进处理。</span></li>
+      </ol>
+      <div class="promises"><span>订阅问题协助排查</span><span>导入失败指导</span><span>设备超限处理</span><span>订阅地址更新通知</span></div>
+      <div class="group-cta"><div><strong>售后群号</strong><div class="small">付款后可见完整群号，入群请备注订单号。</div></div><span class="small">付款后即可领取</span></div>
+    </div>
+  </div>
 </section>
-<section id="faq" class="faq"><div class="section-head"><h2>常见问题</h2><p>基础排查方法</p></div>
-<details><summary>密码正确但没有显示订阅？</summary><p>刷新页面后重新输入；确认没有复制多余空格。如仍失败，请联系售后。</p></details>
-<details><summary>订阅添加失败怎么办？</summary><p>检查地址是否完整、网络是否能访问订阅域名。添加失败时请切换流量或更换网络后重试。并确认客户端支持当前订阅格式。</p></details>
-<details><summary>提示设备超限 / IP 被封？</summary><p>通用视频源仅限两台设备使用，超过限制会封禁 IP。请减少设备绑定数量，或联系售后处理。</p></details>
-<details><summary>导入成功但没有内容？</summary><p>尝试刷新源并重启客户端；不同客户端解析格式可能不同，也可能是上游源暂时调整。</p></details>
-<details><summary>播放失败或卡顿？</summary><p>换一个条目测试，切换网络后重试；若仅单个条目失败，可能是上游资源问题。</p></details>
-<details><summary>弹幕源失效了？</summary><p>弹幕源每月更换一次域名，失效后请联系群主获取最新地址。</p></details>
+
+<section id="source">
+  <div class="section-head"><div><div class="eyebrow">Subscription</div><h2>订阅领取</h2></div><p>输入客户领取密码后显示订阅地址</p></div>
+  <div class="gate-wrap">
+    <div class="gate" id="gate">
+      <div class="lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>订阅内容已设密码保护</h3>
+      <p class="small" style="margin:0 0 6px">扫码付款后即可获取领取密码，密码有效期 30 分钟。</p>
+      <div id="payBox">
+        <div class="tip" style="margin:0 0 12px;text-align:center;font-weight:700">本服务一次付费即可买断，后续版本持续维护与优化。</div>
+        <a id="payLink" class="btn" href="https://qr.alipay.com/fkx18919ddv4uu9ixequled" target="_blank" rel="noopener">去支付宝付款</a>
+        <button type="button" id="verifyPayBtn" class="verify">我已付款，输入领取密码</button>
+        <p id="waitMsg" class="small" style="display:none;text-align:center;color:#555;margin:10px 0 0"></p>
+      </div>
+      <div id="passBox" class="hidden">
+        <p class="small" style="margin:0 0 4px">领取密码</p>
+        <span class="pass-chip">200268</span>
+        <p class="warnline">温馨提示：密码仅个人使用，如传播导致封禁 IP 不予处理！！！</p>
+        <form id="passForm" autocomplete="off" novalidate>
+          <input id="pass" type="password" inputmode="numeric" placeholder="请输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button type="submit">验证并查看订阅</button>
+        </form>
+        <p id="error" class="errline"></p>
+      </div>
+    </div>
+    <div class="item hidden" id="sourceBox">
+      <h3>获取订阅</h3>
+      <p>请跳转QQ群 <strong id="qqGroup">1141562960</strong>，备注写进群，附上订单号获取。</p>
+      <button type="button" class="copy" onclick="copyText('qqGroup')">复制群号</button>
+    </div>
+  </div>
 </section>
-<section id="notice"><div class="section-head"><h2>公告与须知</h2><p>客户使用前请阅读</p></div><div class="item"><ul><li>请勿公开传播个人专属订阅地址。</li><li>请从本页列出的官方入口或可信渠道下载软件。</li><li>第三方软件、订阅源可能因版本、上游维护及网络环境变化而调整。</li><li>通用视频源仅限两台设备，超过限制将封禁 IP。</li><li>售后联系：付款后显示售后群号（在「订阅领取」区域查看）。</li></ul><p><strong>更新记录：</strong>增加 Ree、映匣、UZN 百度网盘下载入口；更新订阅地址与设备限制说明；修复安卓端付款后直接显示密码的问题，优化安卓输入与显示适配。</p></div></section></main>
-<footer><div class="wrap"><strong>软件服务中心</strong><br>客户自助资料与教程汇总页<br><span style="opacity:.7">本页面为独立客户说明页，不代表第三方软件官方页面。</span></div></footer>
+
+<section id="tutorials">
+  <div class="section-head"><div><div class="eyebrow">Tutorials</div><h2>使用教程</h2></div><p>按客户端实际版本操作</p></div>
+  <div class="tut">
+    <div class="item"><h3>Ree / UZN 导入猫源</h3><ol><li>打开客户端，进入首页或源管理页面。</li><li>点击添加，选择软件支持的猫源订阅类型。</li><li>先在本页「订阅领取」输入密码，复制对应订阅地址。</li><li>粘贴订阅地址并提交，等待加载完成。</li><li>进入分类，选择内容测试播放。</li><li>若添加失败，请切换流量或更换网络后重试。</li></ol></div>
+    <div class="item"><h3>DenPlay / 映匣</h3><ol><li>安装对应设备版本并打开客户端。</li><li>找到源管理、订阅管理或配置入口。</li><li>粘贴「DenPlay / 映匣 专用」订阅地址。</li><li>保存并刷新；若无法导入，先核对客户端版本与格式兼容性。</li></ol></div>
+    <div class="item"><h3>别催了 / Marco Movie</h3><ol><li>从官网选择对应设备版本并安装。</li><li>打开软件，按软件内的源管理指引添加订阅。</li><li>使用通用视频源订阅地址即可。</li></ol></div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="section-head"><div><div class="eyebrow">FAQ</div><h2>常见问题</h2></div><p>基础排查方法</p></div>
+  <details><summary>密码正确但没有显示订阅？</summary><p>刷新页面后重新输入；确认没有复制多余空格。如仍失败，请联系售后。</p></details>
+  <details><summary>订阅添加失败怎么办？</summary><p>检查地址是否完整、网络是否能访问订阅域名。添加失败时请切换流量或更换网络后重试。并确认客户端支持当前订阅格式。</p></details>
+  <details><summary>提示设备超限 / IP 被封？</summary><p>通用视频源仅限两台设备使用，超过限制会封禁 IP。请减少设备绑定数量，或联系售后处理。</p></details>
+  <details><summary>导入成功但没有内容？</summary><p>尝试刷新源并重启客户端；不同客户端解析格式可能不同，也可能是上游源暂时调整。</p></details>
+  <details><summary>播放失败或卡顿？</summary><p>换一个条目测试，切换网络后重试；若仅单个条目失败，可能是上游资源问题。</p></details>
+  <details><summary>弹幕源失效了？</summary><p>弹幕源每月更换一次域名，失效后请联系群主获取最新地址。</p></details>
+  <div class="faq-cta"><div><b>仍未解决？</b><span>带上订单号进入售后群，我们会协助处理。</span></div><a class="btn" href="#source">查看售后入群方式</a></div>
+</section>
+
+<section id="notice">
+  <div class="section-head"><div><div class="eyebrow">Notice</div><h2>公告与须知</h2></div><p>客户使用前请阅读</p></div>
+  <div class="item">
+    <ul class="rules">
+      <li>请勿公开传播个人专属订阅地址。</li>
+      <li>请从本页列出的官方入口或可信渠道下载软件。</li>
+      <li>第三方软件、订阅源可能因版本、上游维护及网络环境变化而调整。</li>
+      <li>通用视频源仅限两台设备，超过限制将封禁 IP。</li>
+      <li>售后联系：付款后在「订阅领取」区域查看售后群号，入群备注订单号。</li>
+    </ul>
+    <p class="changelog"><strong>更新记录：</strong>增加 Ree、映匣、UZN 百度网盘下载入口；更新订阅地址与设备限制说明；修复安卓端付款后直接显示密码的问题，优化安卓输入与显示适配；页面升级为售后保障版式。</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-head"><strong>软件服务中心</strong><span>付款后专属售后 · 问题优先处理</span></div>
+  <span class="disc">客户自助资料与教程汇总页。本页面为独立客户说明页，不代表第三方软件官方页面。</span>
+</div></footer>
+
+<a class="buy-float" id="buyFloat" href="#source">购买订阅 · 点这里 ›</a>
 <script>
 const ACCESS_CODE='200268';
 const TTL=30*60*1000;      // 密码有效期 30 分钟
@@ -216,4 +449,31 @@ function fallback(v){
 
 clearUnlock();
 lockSource();
-</script></body></html>
+if('IntersectionObserver' in window)new IntersectionObserver(e=>$('buyFloat').classList.toggle('off',e[0].isIntersecting)).observe($('source'));
+</script><script>
+(()=>{
+['b1','b2','b3'].forEach(c=>{const d=document.createElement('div');d.className='blob '+c;d.setAttribute('aria-hidden','true');document.body.prepend(d);});
+// 点按水波纹（用 click，滑动时不会误触发）
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.btn,.card,.gate button,.buy-float,.buy-top');
+  if(!h||!e.clientX)return;
+  const r=h.getBoundingClientRect(),s=document.createElement('span');
+  s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+  h.appendChild(s);setTimeout(()=>s.remove(),650);
+});
+// 导航水滴跟随当前栏目
+const nav=document.querySelector('nav'),box=nav.querySelector('.wrap'),links=[...box.querySelectorAll('a')];
+const drop=document.createElement('span');drop.className='drop';box.prepend(drop);
+let cur=links[0];
+const move=a=>{cur=a;drop.style.width=a.offsetWidth+'px';drop.style.transform='translateX('+a.offsetLeft+'px)';
+  nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'smooth'});};
+drop.style.left='0';
+move(cur);
+window.addEventListener('resize',()=>move(cur));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const a=links.find(l=>l.hash==='#'+x.target.id);if(a)move(a);}}),{rootMargin:'-30% 0px -65% 0px'});
+  links.forEach(l=>{const t=document.querySelector(l.hash);if(t)io.observe(t);});
+}
+})();
+</script>
+</body></html>
