@@ -224,6 +224,20 @@ nav a{position:relative;border-radius:99px}
 
 <main class="wrap">
 <a class="buy-top" href="#source"><div><b>下载软件后别忘了领取订阅</b><br>软件需添加订阅才能观看，付款后即可获取。</div><span class="go">立即购买 ›</span></a>
+<div id="trial" style="margin:12px 0;text-align:center">
+<button type="button" class="copy" id="trialBtn" style="width:100%;padding:13px;font-size:16px;font-weight:700">🎁 获取试用订阅链接</button>
+<div class="notice" id="trialBox" style="display:none;margin-top:10px">
+<div style="font-size:16px;font-weight:700;margin-bottom:4px">添加微信获取订阅链接 · 一对一指导</div>
+<div style="margin-bottom:8px">专人协助安装与添加订阅，手把手教到会用为止。</div>
+<div style="margin-bottom:8px;padding:8px 10px;border-radius:12px;background:#fff3cd;color:#7c2d12;font-size:13px">温馨提示：试用订阅仅开放部分内容供体验；购买正式订阅可解锁更多内容，使用体验更佳。</div>
+<span>客服微信：<strong id="trialQQ">Youo2i_4ver</strong></span>
+<button type="button" class="copy" onclick="copyText('trialQQ')" style="margin-left:8px">复制</button>
+<div style="margin-top:8px"><button type="button" class="copy" onclick="copyText('trialQQ');setTimeout(()=>location.href='weixin://',400)">复制微信号并打开微信</button></div>
+<div style="font-size:13px;margin-top:6px">添加时请备注：试用 + 安卓或苹果 + 使用的壳子<br>例如：「试用 安卓 神秘壳」</div>
+</div>
+</div>
+<script>document.getElementById('trialBtn').onclick=function(){document.getElementById('trialBox').style.display='block';};</script>
+
 <div class="notice"><b>使用提示</b><span>请从软件官方或可信发布渠道下载客户端。订阅链接属于专属资料，请勿公开转发；软件及上游服务可能调整，请以实际版本为准。</span></div>
 
 <section id="products">
